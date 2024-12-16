@@ -2,10 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { FaRegUser, FaLink, FaCloudUploadAlt } from "react-icons/fa";
-import { MdFavoriteBorder, MdOutlineAddShoppingCart } from "react-icons/md";
+import {FaLink} from "react-icons/fa";
 import { GrSearchAdvanced } from "react-icons/gr";
-import { Button } from "@/components/ui/button";
 import { CgMenuRightAlt } from "react-icons/cg";
 import Navigation from "./navigation/page";
 
@@ -17,7 +15,7 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-white shadow-md">
+    <header className="bg-white shadow-md sticky top-0 z-50">
       <div className="container mx-auto px-4 py-4 flex items-center justify-between flex-wrap">
         {/* Logo */}
         <div className="text-2xl font-semibold text-primary-blue">

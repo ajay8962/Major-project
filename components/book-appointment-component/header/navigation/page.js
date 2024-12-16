@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { UserButton } from "@clerk/nextjs";
 
 import {
   NavigationMenu,
@@ -93,12 +93,8 @@ export default function Navigation() {
           <NavigationMenuItem>
             <Link href="/#" passHref legacyBehavior>
               <NavigationMenuLink>
-                <Button
-                  variant="outline"
-                  className="bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-500 w-full sm:w-auto"
-                >
-                  Login & Signup
-                </Button>
+              <UserButton  />
+              
               </NavigationMenuLink>
             </Link>
           </NavigationMenuItem>
