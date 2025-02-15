@@ -40,7 +40,9 @@ const Header = () => {
         {/* Desktop Navigation */}
         <div className="hidden md:flex flex-1 max-w-lg mx-4">
           <div className="flex space-x-6 font-bold text-blue-800 mt-1 hover:cursor-pointer">
-            <p className="text-red-600 underline">Find Doctors</p>
+            <Link href="/book-appointment/nearby-doctor">
+              <p className="text-red-600 underline">Find Doctors</p>
+            </Link>
             <p>Video Consult</p>
             <p>Surgeries</p>
           </div>

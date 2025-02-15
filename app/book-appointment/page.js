@@ -13,7 +13,7 @@ export default function BookAppointment() {
       <Header />
       <div className='flex justify-center'>
         <span className=' mt-5 text-2xl text-blue-800'>
-          Wellcome 
+          Welcome 
         </span>
         <span className=' mt-5 text-2xl text-green-600 ml-2'>
            {user?.fullName}

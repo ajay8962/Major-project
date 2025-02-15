@@ -6,19 +6,19 @@ import { Button } from "@/components/ui/button";
 const carouselItems = [
     {
         id: 1,
-        image: "../medi1.jpeg",
+        image: "../slider1.jpeg",
         title: "First Slide",
         description: "Dupax 20 Tablet",
     },
     {
         id: 2,
-        image: "../medi2.jpeg",
+        image: "../slider2.jpeg",
         title: "Second Slide",
         description: "Urikind Tablet",
     },
     {
         id: 3,
-        image: "../medi3.jpeg",
+        image: "../slider3.jpeg",
         title: "Third Slide",
         description: "Duralast 30 Tablet",
     },
@@ -80,7 +80,7 @@ export default function Slidder() {
                             <div className="absolute bottom-4 left-4 sm:left-6 md:left-8 p-2 sm:p-3 rounded-lg text-white">
                                 <Button
                                     variant="outline"
-                                    className="bg-red-600 text-white text-xs sm:text-sm md:text-base px-3 py-1 sm:px-4 sm:py-2 rounded-full hover:text-blue-800 flex items-center gap-2 w-full justify-center"
+                                    className="bg-blue-800 text-white text-xs sm:text-sm md:text-base px-3 py-1 sm:px-4 sm:py-2 rounded-full hover:text-blue-800 flex items-center gap-2 w-full justify-center"
                                 >
                                     Buy Now
                                 </Button>
