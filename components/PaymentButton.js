@@ -8,6 +8,7 @@ export default function PaymentPage() {
   const [responseId, setResponseId] = useState('');
   const router = useRouter();
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || '';
+  const CHECKOUT_URL = process.env.NEXT_PUBLIC_CHECKOUT_URL || '';
 
   const loadScript = (src) => {
     return new Promise((resolve) => {
@@ -32,7 +33,7 @@ export default function PaymentPage() {
   };
 
   const handleRazorpayScreen = async (amount) => {
-    const res = await loadScript('https://checkout.razorpay.com/v1/checkout.js');
+    const res = await loadScript(`${CHECKOUT_URL}`);
 
     if (!res) {
       alert('Failed to load Razorpay SDK');
