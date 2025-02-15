@@ -7,6 +7,7 @@ import axios from 'axios';
 export default function PaymentPage() {
   const [responseId, setResponseId] = useState('');
   const router = useRouter();
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || '';
 
   const loadScript = (src) => {
     return new Promise((resolve) => {
@@ -20,7 +21,7 @@ export default function PaymentPage() {
 
   const createRazorpayOrder = async (amount) => {
     try {
-      const { data } = await axios.post('http://localhost:3000/api/orders', {
+      const { data } = await axios.post(`${API_BASE_URL}/api/orders`, {
         amount: amount * 10,
         currency: 'INR',
       });
