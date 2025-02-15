@@ -7,8 +7,8 @@ import axios from 'axios';
 export default function PaymentPage() {
   const [responseId, setResponseId] = useState('');
   const router = useRouter();
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || '';
-  const CHECKOUT_URL = process.env.NEXT_PUBLIC_CHECKOUT_URL || '';
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ;
+  const CHECKOUT_URL = process.env.NEXT_PUBLIC_CHECKOUT_URL ;
 
   const loadScript = (src) => {
     return new Promise((resolve) => {

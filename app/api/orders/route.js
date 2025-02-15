@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server';
-import Razorpay from 'razorpay';
+import { NextResponse } from "next/server";
+import Razorpay from "razorpay";
 
 const razorpay = new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID,
@@ -8,6 +8,18 @@ const razorpay = new Razorpay({
 
 export async function POST(req) {
   try {
+    // Handle preflight request (CORS for OPTIONS request)
+    if (req.method === "OPTIONS") {
+      return new Response(null, {
+        status: 200,
+        headers: {
+          "Access-Control-Allow-Origin": "*", // Allow all origins (change to frontend URL in production)
+          "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type",
+        },
+      });
+    }
+
     const body = await req.json();
     const options = {
       amount: body.amount,
@@ -17,13 +29,33 @@ export async function POST(req) {
     };
 
     const response = await razorpay.orders.create(options);
-    return NextResponse.json({
-      order_id: response.id,
-      currency: response.currency,
-      amount: response.amount,
-    });
+
+    return new Response(
+      JSON.stringify({
+        order_id: response.id,
+        currency: response.currency,
+        amount: response.amount,
+      }),
+      {
+        status: 200,
+        headers: {
+          "Access-Control-Allow-Origin": "*", // Change this to your frontend URL in production
+          "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type",
+        },
+      }
+    );
   } catch (error) {
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    return new Response(
+      JSON.stringify({ error: "Internal server error" }),
+      {
+        status: 500,
+        headers: {
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type",
+        },
+      }
+    );
   }
 }
-
