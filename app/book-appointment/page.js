@@ -4,6 +4,8 @@ import Header from '../../components/book-appointment-component/header/page'
 import Main from '../../components/book-appointment-component/main/page'
 import { useUser } from '@clerk/nextjs';
 
+
+
 export default function BookAppointment() {
   
   const {user}=useUser();

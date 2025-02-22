@@ -8,54 +8,29 @@ const razorpay = new Razorpay({
 
 export async function POST(req) {
   try {
-    // Handle preflight request (CORS for OPTIONS request)
-    if (req.method === "OPTIONS") {
-      return new Response(null, {
-        status: 200,
-        headers: {
-          "Access-Control-Allow-Origin": "*", // Allow all origins (change to frontend URL in production)
-          "Access-Control-Allow-Methods": "POST, OPTIONS",
-          "Access-Control-Allow-Headers": "Content-Type",
-        },
-      });
+    const body = await req.json();
+
+    if (!body.amount || !body.currency) {
+      return NextResponse.json({ error: "Amount and currency are required" }, { status: 400 });
     }
 
-    const body = await req.json();
     const options = {
-      amount: body.amount,
-      currency: body.currency,
-      receipt: "receipt#1",
+      amount: body.amount * 100, // Convert rupees to paise
+      currency: body.currency || "INR",
+      receipt: `receipt_${Date.now()}`,
       payment_capture: 1,
     };
 
     const response = await razorpay.orders.create(options);
 
-    return new Response(
-      JSON.stringify({
-        order_id: response.id,
-        currency: response.currency,
-        amount: response.amount,
-      }),
-      {
-        status: 200,
-        headers: {
-          "Access-Control-Allow-Origin": "*", // Change this to your frontend URL in production
-          "Access-Control-Allow-Methods": "POST, OPTIONS",
-          "Access-Control-Allow-Headers": "Content-Type",
-        },
-      }
-    );
+    return NextResponse.json({
+      success: true,
+      order_id: response.id,
+      amount: response.amount / 100, // Convert back to rupees for frontend
+      message: "Booking successful!",
+    });
   } catch (error) {
-    return new Response(
-      JSON.stringify({ error: "Internal server error" }),
-      {
-        status: 500,
-        headers: {
-          "Access-Control-Allow-Origin": "*",
-          "Access-Control-Allow-Methods": "POST, OPTIONS",
-          "Access-Control-Allow-Headers": "Content-Type",
-        },
-      }
-    );
+    console.error("Payment Error:", error);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

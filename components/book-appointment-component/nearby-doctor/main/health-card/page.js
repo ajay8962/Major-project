@@ -157,7 +157,7 @@ export default function HealthCard() {
         {[
           { icon: <BiSolidMessageRoundedAdd />, text: "Consult with a doctor" },
           { icon: <MdOutlineAddShoppingCart />, text: "Order Medicines" },
-          { icon: <FaFileMedical />, text: "View medical records" },
+          { icon:<Link href="/book-appointment/nearby-doctor/book-now/order-list"> <FaFileMedical /></Link>, text: "View booking records" },
           { icon: <GrTest />, text: "Book test" },
           { icon: <MdArticle />, text: "Read articles" },
           { icon: <IoBagAddSharp />, text: "For healthcare providers" },

@@ -10,16 +10,16 @@ import Modal from "react-modal"; // Add this library
 import PaymentButton from "@/components/PaymentButton"; 
 
 const slotData = {
-  "2025-02-15": 10, // Available
-  "2025-02-16": 5,  // Few slots left
-  "2025-02-17": 0,  // Waiting list
-  "2025-02-18": 2,  // Few slots left
+  "2025-02-19": 10, // Available
+  "2025-02-23": 5,  // Few slots left
+  "2025-02-22": 0,  // Waiting list
+  "2025-02-25": 2,  // Few slots left
 };
 
 const doctorTimes = {
-  "2025-02-15": ["10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM"],
-  "2025-02-16": ["1:00 PM", "1:30 PM", "2:00 PM"],
-  "2025-02-18": ["3:00 PM", "3:30 PM"],
+  "2025-02-19": ["10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM"],
+  "2025-02-23": ["1:00 PM", "1:30 PM", "2:00 PM"],
+  "2025-02-25": ["3:00 PM", "3:30 PM"],
 };
 
 // Set the app element to body
