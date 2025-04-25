@@ -5,7 +5,16 @@ import { useRouter } from 'next/navigation';
 import axios from 'axios';
 
 export default function PaymentPage() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [age, setAge] = useState('');
+  const [location, setLocation] = useState('');
+  const [symptom, setSymptom] = useState('');
+  const [timeSlot, setTimeSlot] = useState('');
+  const [appointmentDate, setAppointmentDate] = useState('');
   const [responseId, setResponseId] = useState('');
+
   const router = useRouter();
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
   const CHECKOUT_URL = process.env.NEXT_PUBLIC_CHECKOUT_URL || "https://checkout.razorpay.com/v1/checkout.js";
@@ -54,13 +63,15 @@ export default function PaymentPage() {
         setResponseId(response.razorpay_payment_id);
         const orderId = response.razorpay_order_id || response.razorpay_payment_id;
 
-        // Send complete booking details to database
         await axios.post(`${API_BASE_URL}/api/bookings`, {
           name: bookingDetails.name,
           email: bookingDetails.email,
-          mobile: bookingDetails.mobile || "1234567890",
-          timeSlot: bookingDetails.timeSlot || "10:00 AM - 11:00 AM",
-          appointmentDate: bookingDetails.appointmentDate || new Date().toISOString().split("T")[0],
+          mobile: bookingDetails.mobile,
+          age: bookingDetails.age,
+          location: bookingDetails.location,
+          symptom: bookingDetails.symptom,
+          timeSlot: bookingDetails.timeSlot,
+          appointmentDate: bookingDetails.appointmentDate,
           orderId,
           amountPaid: amount / 100,
         });
@@ -81,19 +92,52 @@ export default function PaymentPage() {
     paymentObject.open();
   };
 
+  const handlePayment = () => {
+    const bookingDetails = {
+      name,
+      email,
+      mobile,
+      age,
+      location,
+      symptom,
+      timeSlot,
+      appointmentDate,
+    };
+    createRazorpayOrder(10, bookingDetails);
+  };
 
   return (
-    <div className="container mx-auto p-4">
-      <button onClick={() => createRazorpayOrder(100, {
-        name: "Ajay Dangi",
-        email: "ajay@gmail.com",
-        mobile: "9876543210",
-        timeSlot: "10:00 AM - 11:00 AM",
-        appointmentDate: "2025-02-16"
-      })}
-              className="bg-blue-500 text-white px-4 py-2 rounded">
-      Pay ₹10
-    </button>
-    </div >
+    <div className="container mx-auto p-4 max-w-md">
+      <h2 className="text-xl font-semibold mb-4">Enter Booking Details</h2>
+
+      <input type="text" placeholder="Name" value={name} onChange={e => setName(e.target.value)}
+        className="w-full mb-3 px-4 py-2 border rounded" />
+
+      <input type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)}
+        className="w-full mb-3 px-4 py-2 border rounded" />
+
+      <input type="text" placeholder="Mobile" value={mobile} onChange={e => setMobile(e.target.value)}
+        className="w-full mb-3 px-4 py-2 border rounded" />
+
+      <input type="text" placeholder="Age" value={age} onChange={e => setAge(e.target.value)}
+        className="w-full mb-3 px-4 py-2 border rounded" />
+
+      <input type="text" placeholder="Location" value={location} onChange={e => setLocation(e.target.value)}
+        className="w-full mb-3 px-4 py-2 border rounded" />
+
+      <input type="text" placeholder="Symptom" value={symptom} onChange={e => setSymptom(e.target.value)}
+        className="w-full mb-3 px-4 py-2 border rounded" />
+
+      <input type="text" placeholder="Time Slot (e.g. 10:00 AM - 6:00 PM)" value={timeSlot} onChange={e => setTimeSlot(e.target.value)}
+        className="w-full mb-3 px-4 py-2 border rounded" />
+
+      <input type="date" placeholder="Appointment Date" value={appointmentDate} onChange={e => setAppointmentDate(e.target.value)}
+        className="w-full mb-4 px-4 py-2 border rounded" />
+
+      <button onClick={handlePayment}
+        className="bg-blue-500 text-white px-4 py-2 rounded w-full">
+        Pay ₹10
+      </button>
+    </div>
   );
 }

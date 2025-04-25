@@ -39,6 +39,7 @@ export default function OrderList() {
         <thead>
           <tr className="bg-gray-200">
             <th className="border p-2">Patient Name</th>
+         
             <th className="border p-2">Date</th>
             <th className="border p-2">Time</th>
             <th className="border p-2">Amount Paid</th>
@@ -50,6 +51,7 @@ export default function OrderList() {
             bookings.map((booking) => (
               <tr key={booking._id} className="text-center">
                 <td className="border p-2">{booking.name}</td>
+          
                 <td className="border p-2">
                   {booking.appointmentDate
                     ? new Date(booking.appointmentDate).toISOString().split("T")[0]
