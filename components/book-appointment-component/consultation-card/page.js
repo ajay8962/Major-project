@@ -3,7 +3,7 @@ import React from 'react';
 const consultations = [
     { icon: '../pragnancy.jpg', title: 'Period doubts or Pregnancy', link: '#' },
     { icon: '../skine.avif', title: 'Acne, pimple or skin issues', link: '#' },
-    { icon: '../performance-bad.jpeg', title: 'Performance issues in bed', link: '#' },
+   
     { icon: '../fever.webp', title: 'Cold, cough or fever', link: '#' },
     { icon: '../child.jpg', title: 'Child not feeling well', link: '#' },
     { icon: '../depression.webp', title: 'Depression or anxiety', link: '#' },

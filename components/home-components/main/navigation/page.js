@@ -85,11 +85,13 @@ export default function Navigation() {
 
           {/* Login & Signup */}
           <NavigationMenuItem>
-            <Link href="/book-appointment" passHref legacyBehavior>
+            <Link href="/book-appointment">
+              {/* @next-codemod-error This Link previously used the now removed `legacyBehavior` prop, and has a child that might not be an anchor. The codemod bailed out of lifting the child props to the Link. Check that the child component does not render an anchor, and potentially move the props manually to Link. */
+              }
               <NavigationMenuLink>
                 <Button
                   variant="outline"
-                  className="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-blue-800 hover:text-white w-full sm:w-auto"
+                  className="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-white hover:text-blue-600 w-full sm:w-auto"
                 >
                  Book an appointment
                 </Button>
