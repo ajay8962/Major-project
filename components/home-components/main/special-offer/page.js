@@ -65,7 +65,7 @@ export default function SpecialOffer() {
         return () => clearInterval(timer);
     }, []);
     function calculateTimeLeft() {
-        const endTime = new Date("2025-08-31T23:59:59").getTime(); // Set your offer end date and time
+        const endTime = new Date("2025-03-31T23:59:59").getTime(); // Set your offer end date and time
         const now = new Date().getTime();
         const difference = endTime - now;
         const timeLeft = {

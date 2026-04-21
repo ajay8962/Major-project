@@ -75,7 +75,7 @@ const Header = () => {
           <Link href="/upload-prescription">
             <Button
               variant="outline"
-              className="bg-blue-600 text-white px-4 py-2 rounded-full hover:text-blue-800 flex items-center gap-2"
+              className="bg-red-600 text-white px-4 py-2 rounded-full hover:text-blue-800 flex items-center gap-2"
             >
               <FaCloudUploadAlt />
               Upload Prescription
@@ -113,7 +113,7 @@ const Header = () => {
           <Link href="/upload-prescription">
             <Button
               variant="outline"
-              className="bg-blue-600 text-white px-4 py-2 rounded-full hover:text-blue-800 flex items-center gap-2 w-full justify-center"
+              className="bg-red-600 text-white px-4 py-2 rounded-full hover:text-blue-800 flex items-center gap-2 w-full justify-center"
             >
               <FaCloudUploadAlt />
               Upload Prescription
